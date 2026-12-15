@@ -19,7 +19,7 @@ build_xcframework() {
 
     python3 "${BUILD_DIR}/${VERSION}/platforms/apple/build_xcframework.py" \
         --build_only_specified_archs \
-        --iphoneos_archs arm64 \
+        --iphoneos_archs arm64,arm64e \
         --iphonesimulator_archs arm64,x86_64 \
         --out "${OUTPUT_DIR}" \
         "$@"
@@ -33,7 +33,7 @@ build_xcframework_excluding_modules() {
 
     python3 "${BUILD_DIR}/${VERSION}/platforms/apple/build_xcframework.py" \
         --build_only_specified_archs \
-        --iphoneos_archs arm64 \
+        --iphoneos_archs arm64,arm64e \
         --iphonesimulator_archs arm64,x86_64 \
         --iphoneos_deployment_target 15.0 \
         --out "${OUTPUT_DIR}" \
